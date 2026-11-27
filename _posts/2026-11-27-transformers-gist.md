@@ -17,7 +17,9 @@ tags: [Transformers, PE, MHA, Masked Attention, Basics]
 5. Finally embedding vector and positional embedding being added.
 
 Intuition behind PE:
-<img src="./assets/img/trf1.png">
+<div style="text-align: center;">
+	<img src="../assets/img/trf1.png">
+</div>
 - The formula is a simple **sin** and **cos**, with a slightly more complex expression for the angle.
 - $pos$ is the position of each word in the sentence, starting from 0 (e.g., "I love AI" → $pos$: 0, 1, 2).
 - **Each word** gets its own positional encoding (PE) vector of size $d_{model}$, with shape $(1, d_{model})$.
