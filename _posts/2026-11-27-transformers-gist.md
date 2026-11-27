@@ -26,9 +26,9 @@ Intuition behind PE:
 - This vector is filled in **pairs** of slots, and $i$ is the index of each sin-cos pair. It goes from $0$ to $\frac{d_{model}}{2} - 1$.
 - For example, if $d_{model} = 4$, the vector has 4 slots, which form 2 pairs ($i = 0, 1$). In each pair, one slot is filled using sin and the other using cos.
 
-
-<img src="./assets/img/trf2.png">
-
+<div style="text-align: center;">
+<img src="../assets/img/trf2.png">
+</div>
 
 ### How to read it
 
@@ -66,8 +66,9 @@ value from left changes quickly, in the middle its changing but slowly finally i
 5. $pos$ is in the numerator, so as it increases, $\theta$ increases (for a fixed $i$). The sin and cos values then oscillate between $-1$ and $+1$.
 6. $i$ is in the exponent of the denominator. For a fixed $pos$, as $i$ increases, the denominator increases, so $\theta$ decreases (moving towards zero).
 
-<img src="./assets/img/trf3.png">
-
+<div style="text-align: center;">
+<img src="../assets/img/trf3.png"  width="500">
+</div>
 
 so, as the $i$ increases, it takes more time to get back to the phase it started with. because of which you see the only lack and white bars at the end.
 
@@ -80,7 +81,9 @@ Read if you dont understand the diagram
 * The dot product $x_1 x_2^\top$ gives a scalar score, $a_{ij}$ dimention is $1\times1$.
 * Taking $x_1$ against all $T$ words gives $1 \times T$ scores. Applying softmax gives $a_{1,1}, \dots, a_{1,T}$.
 * Repeating this for all $T$ words gives a $T \times T$ attention weight matrix, in which each row sums to 1.
-<img src="./assets/img/trf4.png">
+<div style="text-align: center;">
+<img src="../assets/img/trf4.png"  width="500">
+	</div>
 **ZOOM IN if needed**
 
 #### Self Attention from Transformer paper:
@@ -94,14 +97,16 @@ Read if you dont understand the diagram
 $$\Large 0.7\,\underbrace{[1,\ 2]}_{x_1} + 0.3\,\underbrace{[3,\ 4]}_{x_2} = [1.6,\ 2.6]$$
 - So in the $\Large \Sigma$ part of the eqn we are doing scalar vector multiplication only.
 
-<img src="./assets/img/trf5.png">
-
+<div style="text-align: center;">
+<img src="../assets/img/trf5.png"  width="500">
+</div>
 #### Multi-head Attention:
 1. One attention gives one view of how words relate, multiple-attention head gives several views at once. 
 2. Analogy: Think of it as several experts reads the same sentence, and then combining their notes.
 $$\text{MultiHead}(Q,K,V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)\,W_O$$
-<img src="./assets/img/trf6.png">
-
+<div style="text-align: center;">
+<img src="../assets/img/trf6.png" width="500">
+</div>
 in the image its being shown that $QKV$ are being sent through the linear layer, but its just the original $QKV$ vectors split in $\Large n_{head}$ number of head. Here is an example:
 
 Take $B=2$, $T_q=5$, $d_{model}=512$, $H=8$, so $d_k = 512/8 = 64$.
@@ -118,9 +123,9 @@ Take $B=2$, $T_q=5$, $d_{model}=512$, $H=8$, so $d_k = 512/8 = 64$.
 ## Masked Attention:
 
 The Transformer decoder is **auto-regressive**: it predicts the next token using the tokens that come before it.> If a token can **attend to** future tokens, their information leaks into its representation, and the model can simply copy the answer, during training instead of learning to predict it. So, a mask matrix with $-\infty$ **above the diagonal** (and 0 elsewhere) is **added** to $\frac{QK^\top}{\sqrt{d_k}}$ before applying softmax. As a result, the upper-triangular part of the final attention matrix (above the diagonal) becomes zero.
-
-<img src="./assets/img/trf7.png">
-
+<div style="text-align: center;">
+<img src="../assets/img/trf7.png">
+</div>
 ## Time Complexity
 
 In a self-attention there are QK matrix dot product which is a $(n \times d)(d \times n) \rightarrow n \times n$.
