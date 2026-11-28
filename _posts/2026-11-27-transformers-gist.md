@@ -103,7 +103,9 @@ $$\Large 0.7\,\underbrace{[1,\ 2]}_{x_1} + 0.3\,\underbrace{[3,\ 4]}_{x_2} = [1.
 #### Multi-head Attention:
 1. One attention gives one view of how words relate, multiple-attention head gives several views at once. 
 2. Analogy: Think of it as several experts reads the same sentence, and then combining their notes.
+
 $$\text{MultiHead}(Q,K,V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)\,W_O$$
+
 <div style="text-align: center;">
 <img src="../assets/img/trf6.png" width="500">
 </div>
@@ -126,6 +128,7 @@ The Transformer decoder is **auto-regressive**: it predicts the next token using
 <div style="text-align: center;">
 <img src="../assets/img/trf7.png">
 </div>
+
 ## Time Complexity
 
 In a self-attention there are QK matrix dot product which is a $(n \times d)(d \times n) \rightarrow n \times n$.
