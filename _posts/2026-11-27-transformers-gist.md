@@ -32,6 +32,9 @@ Intuition behind PE:
 
 ### How to read it
 
+![Transformer Architecture: The Positional Encoding - Amirhossein  Kazemnejad's Blog](https://kazemnejad.com/img/transformer_architecture_positional_encoding/positional_encoding.png)
+
+
 - **Each row = $pos$** (one word position, 0 to 50)
 - **Each column = one slot** ("Depth", 0 to 127), so $d_{model} = 128$
 - **Pair number:** $i = \lfloor \text{depth}/2 \rfloor$, so $i$ goes from 0 to 63
@@ -51,7 +54,6 @@ For large $i$, the denominator is huge, so the angle is close to 0:
 - Even slots: $\sin(\text{tiny}) \approx 0$ → **white**
 - Odd slots: $\cos(\text{tiny}) \approx 1$ → **dark blue**
 
-![Transformer Architecture: The Positional Encoding - Amirhossein  Kazemnejad's Blog](https://kazemnejad.com/img/transformer_architecture_positional_encoding/positional_encoding.png)
 
 value from left changes quickly, in the middle its changing but slowly finally in the right its getting saturated to plain vertical strips. 
 
