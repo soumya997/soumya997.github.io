@@ -5,7 +5,7 @@ subtitle: going over PE, MHA, Masked Attention, Time Com...
 cover-img: /assets/img/kaggle_banner.png
 thumbnail-img: ../assets/img/tranformers_thumbnail.png
 share-img: ../assets/img/tranformers_thumbnail.png
-tags: [Transformers, PE, MHA, Masked Attention, Basics]
+tags: [Transformers, PE, MHA, Self-attention, Basics]
 ---
 
 
