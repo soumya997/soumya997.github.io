@@ -104,7 +104,9 @@ $$\Large 0.7\,\underbrace{[1,\ 2]}_{x_1} + 0.3\,\underbrace{[3,\ 4]}_{x_2} = [1.
 1. One attention gives one view of how words relate, multiple-attention head gives several views at once. 
 2. Analogy: Think of it as several experts reads the same sentence, and then combining their notes.
 
-$$\text{MultiHead}(Q,K,V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)\,W_O$$
+$$
+\Large 0.7\,\underbrace{[1,\ 2]}_{x_1} + 0.3\,\underbrace{[3,\ 4]}_{x_2} = [1.6,\ 2.6]
+$$
 
 <div style="text-align: center;">
 <img src="../assets/img/trf6.png" width="500">
