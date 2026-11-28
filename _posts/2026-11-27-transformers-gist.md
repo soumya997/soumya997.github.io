@@ -87,14 +87,16 @@ Read if you dont understand the diagram
 **ZOOM IN if needed**
 
 #### Self Attention from Transformer paper:
-- same as the $A_i$ formula. 
-- Softmax part is a matrix (dim $T \times T$)  and $V$ is a vectors of size $T \times \Large{d_v}$ .
-- think of $a_{ij}$ as the **Attention Score** and $\Large A_i$ **Embedding of word $i$,** mixed with its context from other words. _Think of $a_{ij}$ as weight/importance score, which tells how much influence word $x_j$ should have on word $x_i$._
-- Here, $\Large a_{i}$ is one row of $T \times T$ matrix, where $T$ is sequence length. $\Large a_i = [a_{i,1}, \dots, a_{i,T}]$ is the **$1 \times T$ vector**. 
--  $\Large a_{ij}$ is one number of the $\Large a_i$ row.
-- Say, $T = 2$, $d = 2$ 
+- Same as the $A_i$ formula.
+- The softmax part is a matrix of size $T \times T$, and $V$ is a matrix of size $T \times d_v$.
+- Think of $a_{ij}$ as the **attention score** and $\Large A_i$ as the **embedding of word $i$**, mixed with context from other words. _$a_{ij}$ is a weight (importance score) that tells how much influence word $x_j$ should have on word $x_i$._
+- Here, $\Large a_i = [a_{i1}, \dots, a_{iT}]$ is one row of the $T \times T$ matrix, a **$1 \times T$ vector**, where $T$ is the sequence length.
+- $\Large a_{ij}$ is a single number in the row $\Large a_i$.
+- Say $T = 2$, $d_v = 2$, $a_i = [0.7,\ 0.3]$, and for simplicity $v_j = x_j$:
 
-$$\Large 0.7\,\underbrace{[1,\ 2]}_{x_1} + 0.3\,\underbrace{[3,\ 4]}_{x_2} = [1.6,\ 2.6]$$
+$$
+\Large A_i = 0.7\,\underbrace{[1,\ 2]}_{x_1} + 0.3\,\underbrace{[3,\ 4]}_{x_2} = [1.6,\ 2.6]
+$$
 - So in the $\Large \Sigma$ part of the eqn we are doing scalar vector multiplication only.
 
 <div style="text-align: center;">
@@ -105,7 +107,7 @@ $$\Large 0.7\,\underbrace{[1,\ 2]}_{x_1} + 0.3\,\underbrace{[3,\ 4]}_{x_2} = [1.
 2. Analogy: Think of it as several experts reads the same sentence, and then combining their notes.
 
 $$
-\Large 0.7\,\underbrace{[1,\ 2]}_{x_1} + 0.3\,\underbrace{[3,\ 4]}_{x_2} = [1.6,\ 2.6]
+\text{MultiHead}(Q,K,V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)\,W_O
 $$
 
 <div style="text-align: center;">
