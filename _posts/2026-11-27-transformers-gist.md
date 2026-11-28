@@ -89,7 +89,7 @@ Read if you dont understand the diagram
 #### Self Attention from Transformer paper:
 - Same as the $A_i$ formula.
 - The softmax part is a matrix of size $T \times T$, and $V$ is a matrix of size $T \times d_v$.
-- Think of $a_{ij}$ as the **attention score** and $\Large A_i$ as the **embedding of word $i$**, mixed with context from other words. _$a_{ij}$ is a weight (importance score) that tells how much influence word $x_j$ should have on word $x_i$._
+- Think of $a_{ij}$ as the **attention score** and $\Large A_i$ as the **embedding of word $i$**, mixed with context from other words. Here $a_{ij}$ is a weight (importance score) that tells how much influence word $x_j$ should have on word $x_i$.
 - Here, $\Large a_i = [a_{i1}, \dots, a_{iT}]$ is one row of the $T \times T$ matrix, a **$1 \times T$ vector**, where $T$ is the sequence length.
 - $\Large a_{ij}$ is a single number in the row $\Large a_i$.
 - Say $T = 2$, $d_v = 2$, $a_i = [0.7,\ 0.3]$, and for simplicity $v_j = x_j$:
@@ -142,6 +142,5 @@ and for each dot product there are total $d$ multiplications. $d$ here is the le
 so the final time complexity becomes $O(n^2 d)$.
 
 Sequential operations self-attention takes $O(1)$, because all the words are processed in the same time. Contrary to RNN, where 5-th word need to wait for 1st 4 words to be processed. So for RNN its $O(n)$.
-
 
 
