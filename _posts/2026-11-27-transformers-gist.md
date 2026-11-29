@@ -128,12 +128,45 @@ Take $B=2$, $T_q=5$, $d_{model}=512$, $H=8$, so $d_k = 512/8 = 64$.
 - **`view`** cuts each word's 512 numbers into **8 chunks of 64**, one per head. The total number of values stays the same.
 - **`transpose(1, 2)`** swaps $T_q$ and $H$, so each head gets its own $T_q \times d_k$ matrix.
 
-## Masked Attention:
+#### Masked Attention:
 
 The Transformer decoder is **auto-regressive**: it predicts the next token using the tokens that come before it.> If a token can **attend to** future tokens, their information leaks into its representation, and the model can simply copy the answer, during training instead of learning to predict it. So, a mask matrix with $-\infty$ **above the diagonal** (and 0 elsewhere) is **added** to $\frac{QK^\top}{\sqrt{d_k}}$ before applying softmax. As a result, the upper-triangular part of the final attention matrix (above the diagonal) becomes zero.
 <div style="text-align: center;">
 <img src="../assets/img/trf7.png">
 </div>
+
+
+#### Summary
+
+1. There are two versions of self-attention to understand:
+   1. **Simplified self-attention** (no trainable weights): take dot products between word embeddings, apply softmax, then take a weighted sum of the embeddings.
+      $$A = \text{softmax}(XX^\top)\,X$$
+   2. **Transformer self-attention** (Vaswani et al.): adds learned projections for $Q$, $K$, $V$ and scales the scores by $\sqrt{d_k}$.
+      $$Q = XW_Q, \quad K = XW_K, \quad V = XW_V$$
+      $$\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$
+
+2. Take the sentence "The cat sat because it was tired", focusing on the word "it":
+<div style="text-align: center;">
+	<img src="../assets/img/trf8.png", width="400">
+</div>
+
+   - **$Q$ (what am I looking for?):** the query from "it", intuitively "which word do I refer to?"
+   - **$K$ (what do I have?):** one key vector for **every** word, describing what it offers for matching.
+   - **$V$ (what do I give you?):** one value vector for **every** word, holding the content it passes on.
+   - The output for "it" is a weighted mix of all the value vectors, ideally with a high weight on "cat".
+
+3. $Q$ and $K$ decide **whom** to listen to; $V$ is **what** you hear.
+
+4. **Why divide by $\sqrt{d_k}$?** A dot product adds up $d_k$ terms, so its spread grows with dimension (standard deviation $\sqrt{d_k}$, assuming independent entries with mean 0 and variance 1). Large score gaps make softmax give almost all the weight to one word, which makes gradients very small. Scaling prevents this.
+
+5. **Multi-head attention (MHA):**
+   - Project $X$ into $Q$, $K$, $V$.
+   - Split the last dimension across $h$ heads, so each head gets $d_k = d_{model}/h$. For example, $512/8 = 64$.
+   - Each head **independently** computes its attention weights and the weighted sum of its $V$.
+   - **Concatenate** the head outputs back to $d_{model}$.
+   - Pass the result through a final linear layer $W^O$.
+  
+
 
 ## Time Complexity
 
