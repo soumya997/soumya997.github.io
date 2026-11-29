@@ -147,7 +147,7 @@ The Transformer decoder is **auto-regressive**: it predicts the next token using
 
 2. Take the sentence "The cat sat because it was tired", focusing on the word "it":
 <div style="text-align: center;">
-	<img src="../assets/img/trf8.png", width="400">
+	<img src="../assets/img/trf8.png" width="400">
 </div>
 
    - **$Q$ (what am I looking for?):** the query from "it", intuitively "which word do I refer to?"
